@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Burgess Family Christmas 2026 🎅</title>
+  <style>
+    :root {
+      --bg: #0e1a16;
+      --card: #152721;
+      --card-border: #28463b;
+      --text: #f5f8f6;
+      --muted: #a1bbb0;
+      --red: #dc3f3f;
+      --red-hover: #ef5353;
+      --gold: #facc15;
+      --green: #22c55e;
+      --input-bg: #0b1512;
+      --badge-bg: rgba(250, 204, 21, 0.13);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1d392f 0%, var(--bg) 68%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      position: relative;
+      z-index: 2;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .header .emoji {
+      font-size: 46px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .tagline {
+      color: var(--gold);
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+
+    .section-card {
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--badge-bg);
+      color: var(--gold);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .roster-preview {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.95rem;
+      padding: 10px 12px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--gold);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 14px 18px;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+      font-family: inherit;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(220, 63, 63, 0.3);
+    }
+
+    .btn-primary:hover { background: var(--red-hover); }
+
+    .btn-secondary {
+      background: #203830;
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    .btn-secondary:hover { background: #2b4a40; }
+
+    .btn-copied {
+      background: var(--green) !important;
+      color: #052110 !important;
+      border-color: var(--green) !important;
+    }
+
+    .results {
+      margin-top: 22px;
+      border-top: 1px solid var(--card-border);
+      padding-top: 18px;
+      display: none;
+    }
+
+    .results-group-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 16px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .results-hint {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    .link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .link-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .link-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Reveal View */
+    .reveal-card {
+      text-align: center;
+      padding: 6px 2px;
+    }
+
+    .reveal-badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: var(--gold);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    .reveal-greeting {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .reveal-quip {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .reveal-note {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .match-box {
+      background: var(--input-bg);
+      border: 2px dashed var(--card-border);
+      border-radius: 18px;
+      padding: 30px 18px;
+      margin-bottom: 18px;
+      transition: all 0.25s ease;
+    }
+
+    .match-box.revealed {
+      border-style: solid;
+      border-color: var(--gold);
+      background: linear-gradient(145deg, #1b362c, #0e1e19);
+    }
+
+    .match-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .match-name {
+      font-size: 2.35rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .match-joke {
+      font-size: 0.92rem;
+      color: #d7e7df;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 10px 12px;
+      line-height: 1.45;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 14px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Confetti canvas */
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <div class="container">
+    <!-- ORGANIZER VIEW -->
+    <div id="organizer-view">
+      <div class="header">
+        <span class="emoji">🎅🍪💉</span>
+        <h1>Burgess Family Christmas 2026</h1>
+        <p class="tagline">Elastic Waistbands &amp; Questionable A1C Edition</p>
+        <p class="subtitle">Zero logins. Zero apps. Zero willpower around the fudge tray.</p>
+      </div>
+
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-title">🍷 Adults Draw</span>
+          <span class="pill">12 Adults · Couples Excluded</span>
+        </div>
+        <div class="roster-preview">
+          Larry, Todd, Rayna, Raquel, Shane, Julia, Amber, Brandon, Mike, Jess, Mark, Becky
+        </div>
+        <label for="adults-note">Adults Budget / Note (optional)</label>
+        <input type="text" id="adults-note" placeholder="e.g. $50 limit · No fruitcake, we have enough carbs" />
+      </div>
+
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-title">🍬 Kids Draw</span>
+          <span class="pill">11 Kids · Siblings Excluded</span>
+        </div>
+        <div class="roster-preview">
+          Vanessa &amp; Connor · Garrett &amp; Tommy · Kaden, Isaac, Liam &amp; Emmy · Kali, Logan &amp; Livvie
+        </div>
+        <label for="kids-note">Kids Budget / Note (optional)</label>
+        <input type="text" id="kids-note" placeholder="e.g. $25 limit · Santa's watching" />
+      </div>
+
+      <button type="button" class="btn btn-primary" id="generate-btn">
+        🎁 Draw All Names &amp; Generate Private Links
+      </button>
+
+      <div id="results" class="results">
+        <p class="results-hint">
+          Send each person their link. Matches are scrambled in the URL so even <strong>you</strong> won't see who got whom.
+        </p>
+
+        <div class="results-group-title">🍷 Adults (12)</div>
+        <div id="adults-links"></div>
+
+        <div class="results-group-title">🍬 Kids (11)</div>
+        <div id="kids-links"></div>
+      </div>
+    </div>
+
+    <!-- REVEAL VIEW -->
+    <div id="reveal-view" class="reveal-card hidden">
+      <div class="header" style="margin-bottom: 10px;">
+        <span class="emoji" id="reveal-emoji">🎅</span>
+        <h1>Burgess Family Christmas 2026</h1>
+      </div>
+
+      <div class="reveal-badge" id="reveal-badge">Secret Santa</div>
+      <div class="reveal-greeting" id="reveal-greeting">Hey!</div>
+      <div class="reveal-quip" id="reveal-quip"></div>
+      <div class="reveal-note hidden" id="reveal-note"></div>
+
+      <div class="match-box" id="match-box">
+        <div id="match-prompt">
+          <p style="color: var(--muted); margin-bottom: 16px; font-size: 0.94rem;">
+            Make sure nobody is breathing down your neck (or peeking over your shoulder).
+          </p>
+          <button type="button" class="btn btn-primary" id="reveal-btn">
+            🎁 Tap to Reveal My Match
+          </button>
+        </div>
+        <div id="match-result" class="hidden">
+          <div class="match-label">You are buying a gift for</div>
+          <div class="match-name" id="match-name"></div>
+          <div class="match-joke" id="match-joke"></div>
+        </div>
+      </div>
+
+      <p class="footer-note">Screenshot this before the eggnog coma kicks in. 🎄</p>
+    </div>
+  </div>
+
+  <script>
+    // --- Pre-loaded Burgess Family Rosters & Exclusion Groups ---
+    const ADULTS = [
+      "Larry", "Todd", "Rayna", "Raquel",
+      "Shane", "Julia", "Amber", "Brandon",
+      "Mike", "Jess", "Mark", "Becky"
+    ];
+
+    const ADULT_GROUPS = [
+      ["Todd", "Rayna", "Raquel"],
+      ["Shane", "Julia"],
+      ["Amber", "Brandon"],
+      ["Mike", "Jess"],
+      ["Mark", "Becky"]
+    ];
+
+    const KIDS = [
+      "Vanessa", "Connor",
+      "Garrett", "Tommy",
+      "Kaden", "Isaac", "Liam", "Emmy",
+      "Kali", "Logan", "Livvie"
+    ];
+
+    const KID_GROUPS = [
+      ["Vanessa", "Connor"],
+      ["Garrett", "Tommy"],
+      ["Kaden", "Isaac", "Liam", "Emmy"],
+      ["Kali", "Logan", "Livvie"]
+    ];
+
+    // --- Burgess Family Humor ---
+    const ADULT_PRE_QUIPS = [
+      "Put down the third plate of ham and tap the button.",
+      "Santa's A1C is 11.4 and he still made it down the chimney for this.",
+      "Loosen the belt one notch—it's time to see who you're shopping for.",
+      "Your pancreas is nervous, and honestly, so is your wallet.",
+      "Official Burgess Holiday Rule #1: Stretchy pants are formal wear."
+    ];
+
+    const ADULT_POST_JOKES = [
+      "Gift idea: something thoughtful, or a 12-pack of insulin and a pie.",
+      "Do NOT buy them a gym membership unless you want to fight in the driveway.",
+      "Remember: calories don't count in December, and neither does blood sugar (please don't tell your doctor we said that).",
+      "Santa didn't get this jolly eating salads. Spoil them accordingly!",
+      "If you're stuck on gift ideas, elastic-waistband anything is always a Burgess classic.",
+      "May your gift be as generous as the second helping of mashed potatoes."
+    ];
+
+    const KID_PRE_QUIPS = [
+      "Put down the candy cane and see who you got!",
+      "Santa ate 47 cookies and still remembered to pick your match.",
+      "Warning: opening this may cause an immediate sugar rush."
+    ];
+
+    const KID_POST_JOKES = [
+      "Don't tell anyone who you got—not even if they bribe you with Christmas cookies!",
+      "Santa's belly is proud of you. Time to pick out an awesome gift!",
+      "Keep it a top-secret Burgess mission until Christmas!"
+    ];
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    // --- Light UTF-8 safe obfuscation so names aren't readable in the URL ---
+    const KEY = 89;
+
+    function encodePayload(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      const obfuscated = bytes.map((b, i) => b ^ ((KEY + i * 19) & 255));
+      let bin = "";
+      obfuscated.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodePayload(str) {
+      let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i) ^ ((KEY + i * 19) & 255);
+      }
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    // --- Simple Confetti Burst ---
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#dc3f3f", "#22c55e", "#facc15", "#ffffff", "#f97316"];
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 120,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 14,
+        vy: Math.random() * -13 - 4,
+        size: Math.random() * 7 + 4,
+        color: pickRandom(colors),
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.25
+      }));
+
+      let frames = 0;
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.32;
+          p.rot += p.vr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        if (++frames < 120) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      tick();
+    }
+
+    // --- Check if we are in Reveal Mode ---
+    const hash = window.location.hash.slice(1);
+    if (hash) {
+      try {
+        const data = decodePayload(hash);
+        if (data && data.g && data.r) {
+          document.getElementById("organizer-view").classList.add("hidden");
+          document.getElementById("reveal-view").classList.remove("hidden");
+
+          const isKid = data.k === 1;
+          document.getElementById("reveal-emoji").textContent = isKid ? "🍬🎄" : "🎅🍪";
+          document.getElementById("reveal-badge").textContent = isKid ? "Kids Secret Santa" : "Adults Secret Santa";
+          document.getElementById("reveal-greeting").textContent = `Hey ${data.g}!`;
+          document.getElementById("reveal-quip").textContent = pickRandom(isKid ? KID_PRE_QUIPS : ADULT_PRE_QUIPS);
+
+          if (data.n) {
+            const noteEl = document.getElementById("reveal-note");
+            noteEl.textContent = data.n;
+            noteEl.classList.remove("hidden");
+          }
+
+          document.getElementById("reveal-btn").addEventListener("click", () => {
+            document.getElementById("match-prompt").classList.add("hidden");
+            document.getElementById("match-result").classList.remove("hidden");
+            document.getElementById("match-name").textContent = data.r;
+            document.getElementById("match-joke").textContent = pickRandom(isKid ? KID_POST_JOKES : ADULT_POST_JOKES);
+            document.getElementById("match-box").classList.add("revealed");
+            launchConfetti();
+          });
+        }
+      } catch (e) {
+        // Invalid hash; fall back to organizer view
+      }
+    }
+
+    // --- Solver ---
+    function groupsToBlockedSet(groups) {
+      const set = new Set();
+      groups.forEach(group => {
+        for (let i = 0; i < group.length; i++) {
+          for (let j = 0; j < group.length; j++) {
+            if (i !== j) set.add(`${group[i]}\0${group[j]}`);
+          }
+        }
+      });
+      return set;
+    }
+
+    function solveSecretSanta(names, groups) {
+      const blockedSet = groupsToBlockedSet(groups);
+      const n = names.length;
+      const assignment = new Array(n);
+      const used = new Array(n).fill(false);
+
+      const order = names.map((name, idx) => {
+        let allowed = 0;
+        for (let j = 0; j < n; j++) {
+          if (j !== idx && !blockedSet.has(`${name}\0${names[j]}`)) allowed++;
+        }
+        return { idx, allowed };
+      }).sort((a, b) => a.allowed - b.allowed);
+
+      function shuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function backtrack(step) {
+        if (step === n) return true;
+        const giverIdx = order[step].idx;
+        const giver = names[giverIdx];
+        const candidates = [];
+        for (let j = 0; j < n; j++) {
+          if (!used[j] && j !== giverIdx && !blockedSet.has(`${giver}\0${names[j]}`)) {
+            candidates.push(j);
+          }
+        }
+        shuffle(candidates);
+        for (const recIdx of candidates) {
+          used[recIdx] = true;
+          assignment[giverIdx] = recIdx;
+          if (backtrack(step + 1)) return true;
+          used[recIdx] = false;
+        }
+        return false;
+      }
+
+      if (!backtrack(0)) return null;
+      return names.map((giver, i) => ({ giver, receiver: names[assignment[i]] }));
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[c]);
+    }
+
+    function copyText(text, btn, label) {
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = "Copied!";
+        btn.classList.add("btn-copied");
+        setTimeout(() => {
+          btn.textContent = label;
+          btn.classList.remove("btn-copied");
+        }, 1500);
+      });
+    }
+
+    function renderGroupLinks(container, pairs, isKid, note) {
+      const baseUrl = window.location.origin + window.location.pathname;
+      container.innerHTML = "";
+      pairs.forEach(({ giver, receiver }) => {
+        const token = encodePayload({ g: giver, r: receiver, k: isKid ? 1 : 0, n: note });
+        const url = `${baseUrl}#${token}`;
+        const smsText = `🎅 Hey ${giver}! Tap here to see who you got for Burgess Family Christmas 2026: ${url}`;
+
+        const row = document.createElement("div");
+        row.className = "link-item";
+        row.innerHTML = `
+          <span class="link-name">${escapeHtml(giver)}</span>
+          <div class="link-actions">
+            <button type="button" class="btn btn-secondary copy-url">Copy Link</button>
+            <button type="button" class="btn btn-secondary copy-msg">Copy Text</button>
+          </div>
+        `;
+
+        const urlBtn = row.querySelector(".copy-url");
+        const msgBtn = row.querySelector(".copy-msg");
+        urlBtn.addEventListener("click", () => copyText(url, urlBtn, "Copy Link"));
+        msgBtn.addEventListener("click", () => copyText(smsText, msgBtn, "Copy Text"));
+
+        container.appendChild(row);
+      });
+    }
+
+    document.getElementById("generate-btn").addEventListener("click", () => {
+      const adultsNote = document.getElementById("adults-note").value.trim();
+      const kidsNote = document.getElementById("kids-note").value.trim();
+
+      const adultPairs = solveSecretSanta(ADULTS, ADULT_GROUPS);
+      const kidPairs = solveSecretSanta(KIDS, KID_GROUPS);
+
+      renderGroupLinks(document.getElementById("adults-links"), adultPairs, false, adultsNote);
+      renderGroupLinks(document.getElementById("kids-links"), kidPairs, true, kidsNote);
+
+      const results = document.getElementById("results");
+      results.style.display = "block";
+      results.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  </script>
+</body>
+</html>
